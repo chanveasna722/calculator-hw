@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iphone Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <img src="../" alt="" />
+    <div class="bg-black rounded-3xl p-5 shadow-2xl w-80">
+      <div class="text-white text-right text-4xl mb-3 pr-3" id="result">0</div>
+
+      <div class="grid grid-cols-4 gap-3">
+        <button
+          class="bg-gray-400 text-black font-semibold rounded-full py-3"
+          id="clear"
+        >
+          C
+        </button>
+        <button
+          class="bg-gray-400 text-black font-semibold rounded-full py-3"
+          id="del"
+        >
+          Del
+        </button>
+        <button
+          class="bg-gray-400 text-black font-semibold rounded-full py-3"
+          id="percent"
+        >
+          %
+        </button>
+        <button
+          class="bg-orange-500 text-white font-semibold rounded-full py-3"
+          id="btnDivide"
+        >
+          /
+        </button>
+
+        <button class="bg-gray-700 text-white rounded-full py-3">7</button>
+        <button class="bg-gray-700 text-white rounded-full py-3">8</button>
+        <button class="bg-gray-700 text-white rounded-full py-3">9</button>
+        <button
+          class="bg-orange-500 text-white font-semibold rounded-full py-3"
+          id="btnMultiply"
+        >
+          *
+        </button>
+
+        <button class="bg-gray-700 text-white rounded-full py-3">4</button>
+        <button class="bg-gray-700 text-white rounded-full py-3">5</button>
+        <button class="bg-gray-700 text-white rounded-full py-3">6</button>
+        <button
+          class="bg-orange-500 text-white font-semibold rounded-full py-3"
+          id="btnMinus"
+        >
+          -
+        </button>
+
+        <button class="bg-gray-700 text-white rounded-full py-3">1</button>
+        <button class="bg-gray-700 text-white rounded-full py-3">2</button>
+        <button class="bg-gray-700 text-white rounded-full py-3">3</button>
+        <button
+          class="bg-orange-500 text-white font-semibold rounded-full py-3"
+          id="btnSum"
+        >
+          +
+        </button>
+
+        <button class="col-span-2 bg-gray-700 text-white rounded-full py-3">
+          0
+        </button>
+        <button class="bg-gray-700 text-white rounded-full py-3">.</button>
+        <button
+          class="bg-orange-500 text-white font-semibold rounded-full py-3"
+          id="equal"
+        >
+          =
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const result = document.getElementById("result");
+      const btnSum = document.getElementById("btnSum");
+      const btnMinus = document.getElementById("btnMinus");
+      const btnMultiply = document.getElementById("btnMultiply");
+      const btnDivide = document.getElementById("btnDivide");
+      const equal = document.getElementById("equal");
+      const clear = document.getElementById("clear");
+      const del = document.getElementById("del");
+      const percent = document.getElementById("percent");
+
+      let expression = "";
+
+      document.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.innerText;
+
+          if (val === "C") {
+            expression = "";
+            result.innerText = "0";
+          } else if (val === "Del") {
+            expression = expression.slice(0, -1);
+            result.innerText = expression || "0";
+          } else if (val === "=") {
+            try {
+              expression = eval(expression).toString();
+              result.innerText = expression;
+            } catch {
+              result.innerText = "Error";
+              expression = "";
+            }
+          } else if (val === "%") {
+            expression = (parseFloat(expression) / 100).toString();
+            result.innerText = expression;
+          } else {
+            expression += val;
+            result.innerText = expression;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
